@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudos BNB 2027</title>
+<style>
+:root{--bg:#eef2f1;--card:#fff;--ink:#16282b;--mut:#566a6d;--line:#d3dcda;--ac:#0b6b64;--on:#fff;--soft:#d9ebe8;--ok:#1d7040;--mid:#8a5a00;--bad:#b0341f;--okb:#dff1e5;--midb:#f8ebcd;--badb:#f8e0da}
+@media(prefers-color-scheme:dark){:root{--bg:#101b1d;--card:#18272a;--ink:#e4edeb;--mut:#9db0b1;--line:#2d4144;--ac:#5cc4b8;--on:#08211f;--soft:#1f3d3c;--ok:#7fd3a0;--mid:#e9be66;--bad:#f09a86;--okb:#1b3a29;--midb:#3d3218;--badb:#44241d}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap}
+header strong{font-size:17px;padding:12px 0}
+nav{display:flex;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--mut);padding:13px 12px;white-space:nowrap}
+nav button[aria-current=page]{color:var(--ink);border-color:var(--ac);font-weight:600}
+main.wrap{padding-top:28px;padding-bottom:70px}
+h1{font-size:30px;line-height:1.2;margin:0 0 4px;text-wrap:balance}
+h2{font-size:18px;margin:0 0 12px}
+p{margin:0 0 10px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}h1{font-size:25px}}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:7px;padding:8px 14px}
+button:hover{border-color:var(--ac)}
+button.pri{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:600}
+button.lnk{border:0;background:none;color:var(--ac);padding:4px 6px;text-decoration:underline}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);font-weight:400;font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.trk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;list-style:none;margin:16px 0 22px;padding:0}
+.trk li{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 7px;font-size:12px;line-height:1.25;color:var(--mut);min-height:54px;overflow:hidden}
+.trk b{display:block;font-size:14px}
+.trk .past{background:var(--soft)}
+.trk .now{background:var(--ac);color:var(--on);border-color:var(--ac)}
+@media(max-width:760px){.trk{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.time{font-size:58px;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;border-radius:5px;padding:2px 8px;font-size:13px;font-weight:600;background:var(--soft);color:var(--ink);white-space:nowrap}
+.chip.ok{background:var(--okb);color:var(--ok)}.chip.mid{background:var(--midb);color:var(--mid)}.chip.bad{background:var(--badb);color:var(--bad)}
+.tb{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:13px;color:var(--mut);text-align:left;font-weight:600}
+th,td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats{display:flex;gap:14px 44px;flex-wrap:wrap}
+.stats b{display:block;font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:170px minmax(0,1fr) 110px;gap:12px;align-items:center;padding:6px 0;font-size:15px}
+.bar i{display:block;height:12px;border-radius:3px;background:var(--bg);overflow:hidden}
+.bar i u{display:block;height:100%;background:var(--ac)}
+@media(max-width:560px){.bar{grid-template-columns:105px minmax(0,1fr) 84px}}
+.err{border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}.err:first-of-type{border-top:0;padding-top:0}
+details summary{cursor:pointer;font-weight:600}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;width:max-content;max-width:90vw;z-index:9}
+#toast button{color:inherit;background:none;border:0;text-decoration:underline;font-weight:600}
+</style>
+</head>
+<body>
+<header><div class="wrap"><strong>Estudos BNB 2027</strong><nav id="nav" aria-label="Seções"></nav></div></header>
+<main class="wrap" id="app"></main>
+<div id="toast" role="status" hidden></div>
+<script>
+"use strict";
+const KEY="estudos-bnb-2027", REV="Revisão de erros";
+// matéria: [código, nome do caderno, onde fica no TEC], já na ordem de estudo
+const D="TI - Desenvolvimento de Sistemas", E="TI - Engenharia de Software", B="TI - Banco de Dados", C="TI - Ciência de Dados e IA", P="Língua Portuguesa", R="Raciocínio Lógico", M="Matemática", S="TI - Sistemas Operacionais";
+const BASE={
+"Português":[["01.1","Interpretação",P+": Interpretação de Textos; Tipologia e Gênero Textual"],["01.4","Morfologia",P+": Morfologia"],["01.10","Semântica",P+": Semântica"],["01.3","Coesão",P+": Coerência. Coesão"],["01.9","Reescrita",P+": Reescrita de Frases"],["01.5","Sintaxe",P+": Funções Sintáticas; orações coordenadas e subordinadas"],["01.6","Pontuação",P+": Pontuação"],["01.7","Concordância, regência e crase",P+": Concordância; Regência; Crase"],["01.8","Colocação pronominal",P+": Colocação pronominal"],["01.2","Ortografia",P+": Ortografia"]],
+"Raciocínio Lógico":[["02.1","Proposições",R+": Proposições; Tabela Verdade"],["02.2","Equivalências",R+": Equivalências Lógicas"],["02.3","Argumentação",R+": Lógica de Argumentação"],["02.4","Diagramas",R+": Diagramas Lógicos"],["02.5","Primeira ordem",R+": Lógica de Primeira Ordem"]],
+"Matemática":[["08.1","Conjuntos",M+": Conjuntos"],["08.2","Proporção e porcentagem",M+": Proporcionalidade; Porcentagem"],["08.3","Contagem",M+": Análise Combinatória"],["08.4","Probabilidade","Estatística: Probabilidade"],["08.5","Geometria",M+": Geometria Plana; Geometria Espacial"],["08.6","Matrizes e sistemas",M+": Matrizes; Determinantes; Sistemas Lineares"]],
+"Banco de Dados":[["03.2","SQL",B+": Linguagem SQL"],["03.4","SGBDs",B+": DB2; SQL Server; PostgreSQL"],["03.1","Modelagem",B+": Projeto e Modelagem de Dados; Modelo Relacional"],["03.3","Transações e desempenho",B+": Transações; Otimização (Tuning)"],["03.6","DW e BI",C+": Bancos de Dados Dimensionais"],["03.5","NoSQL",B+": Bancos de Dados Não Relacionais (NoSQL)"],["03.7","Big Data",C+": Big Data"],["03.8","Governança de dados",C+": Governança e Qualidade de Dados"]],
+"Engenharia de Software":[["04.1","Requisitos",E+": Engenharia de Requisitos"],["04.2","Ágeis",E+": SCRUM; Kanban; XP; TDD e BDD"],["04.4","Testes",E+": Testes de Software"],["04.3","Ciclo de vida",E+": Modelos de Ciclo de Vida"],["04.5","UX",E+": User Experience (UX); Lean UX e Agile UX"],["04.6","Pontos de função",E+": Análise de Pontos de Função"]],
+"Arquitetura":[["05.1","Padrões de projeto",E+": Padrões de Projeto"],["05.2","Arquitetura",D+": Arquitetura de Aplicações"],["05.3","APIs e integração",D+": Web Services e APIs; JSON; XML; Mensageria"],["05.6","DevOps e Git",E+": DevOps, IaC, CI/CD; Git; Gerência de Configuração"],["05.5","Containers",S+": Contêineres"],["05.4","Persistência e servidores",D+": Hibernate; JPA; Servidores de Aplicação"]],
+"Programação":[["06.3","Orientação a objetos",D+": Orientação a Objetos"],["06.4","Java e Spring",D+": Java; Framework Spring"],["06.1","Algoritmos",D+": Algoritmos e Lógica de Programação"],["06.2","Ordenação e busca",D+": Métodos de Ordenação; Métodos de Busca; Hashing"],["06.7","Web",D+": HTML; CSS; Tecnologias JavaScript"],["06.6","Python",C+": Python"],["06.12","Criptografia","TI - Segurança da Informação: Criptografia; Certificado Digital"],["06.13","IA",C+": Inteligência Artificial; Machine Learning"],["06.5",".NET",D+": Framework .NET; Linguagem C#"],["06.10","Threads",S+": Threads; Deadlock"],["06.8","HTTP","TI - Redes de Computadores: HTTP"],["06.9","Mobile",D+": Dispositivos Móveis"],["06.11","Refatoração",E+": Manutenção e Melhoria de Software"],["06.14","RPA","TI - Gestão e Governança de TI: RPA e Power Automate"]],
+"Nuvem":[["07.1","Computação em nuvem","TI - Redes de Computadores: Cloud Computing"]],
+"Provas e simulados":[["91","Simulado misto","Misture os assuntos que já estudou"],["00.1","BNB 2022 - Perfil 1","Órgão BNB, 2022"],["00.2","BNB 2018","Órgão BNB, 2018"]]};
+const SIM="Provas e simulados", BD="Banco de Dados", ES="Engenharia de Software";
+const blank=()=>({v:1,logs:[],errs:[],done:{},extra:[],pos:0,ciclo:1,cycle:[BD,M,"Português",ES,R,BD,"Português",ES,M,BD,R,REV]});
+let st=blank(), saveOK=true, tab="hoje", errFilter="due";
+const valid=o=>!!o&&o.v===1&&["logs","errs","extra","cycle"].every(k=>Array.isArray(o[k]))&&o.cycle.length>0&&o.cycle.every(m=>m===REV||BASE[m])&&!!o.done&&typeof o.done==="object"&&Number.isInteger(o.pos)&&o.pos>=0&&o.pos<o.cycle.length&&Number.isInteger(o.ciclo)
+  &&o.extra.every(x=>Array.isArray(x)&&x.length===4&&BASE[x[0]]&&x.every(y=>typeof y==="string"))
+  &&o.logs.every(l=>l&&[l.q,l.a,l.min].every(Number.isFinite)&&/^\d{4}-\d\d-\d\d$/.test(l.date))
+  &&o.errs.every(e=>e&&/^\d{4}-\d\d-\d\d$/.test(e.due)&&[0,1,2].includes(e.stage));
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(valid(o))st=o;else localStorage.setItem(KEY+"-recuperar",raw)}}catch(e){saveOK=false}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));saveOK=true}catch(e){saveOK=false}}
+const $=(s,r=document)=>r.querySelector(s);
+const h=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const br=s=>s.split("-").reverse().join("/");
+const cads=m=>[...(BASE[m]||[]),...st.extra.filter(x=>x[0]===m).map(x=>x.slice(1))];
+const all=()=>Object.keys(BASE).flatMap(m=>cads(m).map(c=>({m,id:c[0],n:c[1],t:c[2]})));
+const cad=id=>all().find(c=>c.id===id)||{id,n:"(caderno removido)",m:"",t:""};
+const pct=(a,q)=>q?Math.round(a/q*100):0;
+const sum=l=>l.reduce((t,x)=>({q:t.q+x.q,a:t.a+x.a,min:t.min+x.min}),{q:0,a:0,min:0});
+// desempenho recente: últimas sessões até somar 30 questões
+function recent(id){let q=0,a=0;for(let i=st.logs.length-1;i>=0&&q<30;i--){const l=st.logs[i];if(l.cad===id){q+=l.q;a+=l.a}}return{q,a,p:q?a/q*100:0}}
+function status(id){const r=recent(id);
+ if(st.done[id])return["ok","Concluído"];
+ if(!r.q)return["","Não iniciado"];
+ if(r.q<15)return["","Poucas questões ainda"];
+ return r.p>=75?["ok","Pode avançar"]:r.p>=60?["mid","Mais um caderno"]:["bad","Voltar à teoria"]}
+const nextCad=m=>cads(m).find(c=>!st.done[c[0]]);
+const due=()=>st.errs.filter(e=>e.stage<2&&e.due<=iso(new Date())).sort((a,b)=>a.due<b.due?-1:1);
+const isSim=()=>st.cycle[st.pos]===REV&&st.ciclo%2===0;
+function advance(){st.pos++;if(st.pos>=st.cycle.length){st.pos=0;st.ciclo++}}
+let tt;function toast(msg,undo){const t=$("#toast");t.innerHTML=h(msg)+(undo?' <button>Desfazer</button>':"");t.hidden=false;if(undo)$("button",t).onclick=()=>{st=JSON.parse(undo);save();t.hidden=true;draw()};clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,7000)}
+function act(msg,fn){const old=JSON.stringify(st);fn();save();draw();toast(saveOK?msg:"Não foi possível salvar neste navegador. Exporte um backup em Ajustes.",old)}
+const opts=(sel,only)=>Object.keys(BASE).filter(m=>!only||m===only).map(m=>`<optgroup label="${h(m)}">${cads(m).map(c=>`<option value="${h(c[0])}"${c[0]===sel?" selected":""}>${h(c[0]+" "+c[1])}</option>`).join("")}</optgroup>`).join("");
+
+// cronômetro
+const TOTAL=3600;const T={run:false,start:0,acc:0,beeped:0};
+const elapsed=()=>Math.min(TOTAL,T.acc+(T.run?(Date.now()-T.start)/1000:0));
+const phase=s=>s<600?0:s<3000?1:s<TOTAL?2:3;
+const PH=["Refazer 3 a 5 questões que você errou","Resolver questões novas","Ler comentários e anotar os erros","Sessão completa"];
+function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();g.gain.value=.12;o.connect(g).connect(a.destination);o.frequency.value=660;o.start();o.stop(a.currentTime+.35);o.onended=()=>a.close()}catch(e){}}
+function tick(){const s=elapsed(),p=phase(s),r=Math.ceil(TOTAL-s),txt=String(Math.floor(r/60)).padStart(2,"0")+":"+String(r%60).padStart(2,"0");
+ if(p!==T.beeped){if(T.run)beep();T.beeped=p}
+ if(s>=TOTAL&&T.run){T.acc=TOTAL;T.run=false}
+ document.title=T.run?txt+" - Estudos BNB":"Estudos BNB 2027";
+ if($("#time")){$("#time").textContent=txt;$("#phase").textContent=PH[p];$("#tgo").textContent=T.run?"Pausar":s>=TOTAL?"Reiniciar":s?"Continuar":"Iniciar"}}
+function resetTimer(){Object.assign(T,{run:false,start:0,acc:0,beeped:0})}
+setInterval(tick,500);
+
+const V={};
+V.hoje=()=>{const m=st.cycle[st.pos],sim=isSim(),rev=m===REV&&!sim,c=sim?cads(SIM)[0]:rev?null:nextCad(m),n=due().length;
+ const title=sim?"Simulado misto":rev?REV:m;
+ const s=c&&status(c[0]);
+ return `<p class="mut">Ciclo ${st.ciclo}, sessão ${st.pos+1} de ${st.cycle.length}</p><h1>${h(title)}${c&&!sim?": "+h(c[1]):""}</h1>
+ ${c?`<p class="mut">No TEC: ${h(c[2])}</p><p><span class="chip ${s[0]}">${s[1]}</span></p>`:rev?`<p class="mut">Refaça no TEC as questões que venceram e marque o resultado aqui.</p>`:`<p>Você concluiu todos os cadernos desta matéria. Troque-a por outra no ciclo, em Ajustes.</p>`}
+ <ol class="trk" aria-label="Ciclo de sessões">${st.cycle.map((x,i)=>`<li class="${i<st.pos?"past":i===st.pos?"now":""}"${i===st.pos?' aria-current="step"':""} title="${h(x)}"><b>${i+1}</b>${h(short(x))}</li>`).join("")}</ol>
+ ${rev?`<div class="card"><h2>${n?n+(n===1?" questão para refazer":" questões para refazer"):"Nenhum erro vencido hoje"}</h2>${n?due().map(errItem).join(""):`<p class="mut">Aproveite para reler os motivos na aba Erros ou siga para a próxima sessão.</p>`}<button class="pri" data-a="next">Concluir revisão</button></div>`:
+ `<div class="two"><div class="card"><h2>Cronômetro</h2><div class="time" id="time">60:00</div><p id="phase"></p><div class="row"><button class="pri" id="tgo" data-a="tgo">Iniciar</button><button data-a="treset">Zerar</button></div>${n?`<p style="margin:16px 0 0"><button class="lnk" data-a="goerr">${n===1?"1 erro para refazer":n+" erros para refazer"}</button></p>`:""}</div>
+ <form class="card" id="flog"><h2>Registrar sessão</h2><label>Caderno<select name="cad">${opts(c?c[0]:"")}</select></label>
+ <div class="f3"><label>Questões<input name="q" type="number" min="1" max="500" required inputmode="numeric"></label><label>Acertos<input name="a" type="number" min="0" max="500" required inputmode="numeric"></label><label>Minutos<input name="min" type="number" min="1" max="600" placeholder="60" inputmode="numeric"></label></div>
+ <p class="sm" id="flogmsg" role="alert" style="color:var(--bad)"></p><div class="row"><button class="pri">Salvar e avançar</button><button type="button" data-a="next">Pular sessão</button></div></form></div>`}`};
+const short=x=>({[REV]:"Revisão",[BD]:"Banco de Dados",[ES]:"Eng. Software",[R]:"Rac. Lógico"}[x]||x);
+const errItem=e=>{const c=cad(e.cad),d=e.stage<2&&e.due<=iso(new Date());
+ return `<div class="err"><div class="row"><strong>${h(c.id+" "+c.n)}</strong>${e.ref?`<span class="mut sm">${/^https?:\/\//i.test(e.ref)?`<a style="color:var(--ac)" href="${h(e.ref)}" target="_blank" rel="noopener noreferrer">Abrir questão</a>`:"Questão "+h(e.ref)}</span>`:""}<span class="chip ${e.stage>1?"ok":d?"mid":""}">${e.stage>1?"Superado":d?"Refazer hoje":"Refazer em "+br(e.due)}</span></div><p style="margin:6px 0 8px;white-space:pre-wrap">${h(e.why)}</p><div class="row">${d?`<button data-a="eok" data-id="${h(e.id)}">Acertei</button><button data-a="eno" data-id="${h(e.id)}">Errei de novo</button>`:""}<button class="lnk" data-a="edel" data-id="${h(e.id)}">Excluir</button></div></div>`};
+V.erros=()=>{const f={due:due(),open:st.errs.filter(e=>e.stage<2).sort((a,b)=>a.due<b.due?-1:1),done:st.errs.filter(e=>e.stage>1)};const cur=nextCad(st.cycle[st.pos]);
+ return `<h1>Erros</h1><p class="mut">Cada erro volta em 7 dias. Se acertar, volta em 30. Se errar, recomeça.</p><div class="two" style="margin-top:20px">
+ <form class="card" id="ferr"><h2>Anotar erro</h2><label>Caderno<select name="cad">${opts(cur?cur[0]:"")}</select></label><label>Número ou link da questão (opcional)<input name="ref" maxlength="300"></label><label>Por que errei<textarea name="why" rows="4" maxlength="2000" required placeholder="Ex.: confundi união com interseção"></textarea></label><button class="pri">Salvar erro</button></form>
+ <div class="card"><label>Mostrar<select id="ef"><option value="due">Para refazer hoje (${f.due.length})</option><option value="open">Todos em aberto (${f.open.length})</option><option value="done">Superados (${f.done.length})</option></select></label>${f[errFilter].map(errItem).join("")||`<p class="mut">${errFilter==="due"?"Nada para refazer hoje.":errFilter==="open"?"Nenhum erro em aberto.":"Nenhum erro superado ainda."}</p>`}</div></div>`};
+V.cadernos=()=>`<h1>Cadernos</h1><p class="mut">Na ordem sugerida de estudo. O percentual usa as últimas 30 questões, aproximadamente. Marque como concluído para o app sugerir o próximo.</p>
+ ${Object.keys(BASE).map(m=>{const l=cads(m),d=l.filter(c=>st.done[c[0]]).length;return `<div class="card"><h2>${h(m)} <span class="mut sm">${d} de ${l.length} concluídos</span></h2><div class="tb"><table><thead><tr><th>Caderno</th><th class="n">Questões</th><th class="n">Acerto</th><th>Situação</th><th>Concluído</th></tr></thead><tbody>${l.map(c=>{const t=sum(st.logs.filter(x=>x.cad===c[0])),r=recent(c[0]),s=status(c[0]);return `<tr><td><strong>${h(c[0]+" "+c[1])}</strong><div class="mut sm">${h(c[2])}</div></td><td class="n">${t.q}</td><td class="n">${r.q?pct(r.a,r.q)+"%":"-"}</td><td><span class="chip ${s[0]}">${s[1]}</span></td><td><input type="checkbox" style="width:20px;height:20px;margin:2px 0" data-done="${h(c[0])}" aria-label="Concluído: ${h(c[1])}"${st.done[c[0]]?" checked":""}></td></tr>`}).join("")}</tbody></table></div></div>`}).join("")}
+ <form class="card" id="fcad"><h2>Adicionar caderno</h2><div class="two"><label>Matéria<select name="m">${Object.keys(BASE).map(m=>`<option>${h(m)}</option>`).join("")}</select></label><label>Código<input name="id" required maxlength="12" placeholder="03.9"></label><label>Nome<input name="n" required maxlength="80"></label><label>Assunto no TEC (opcional)<input name="t" maxlength="200"></label></div><p class="sm" id="fcadmsg" role="alert" style="color:var(--bad)"></p><button class="pri">Adicionar</button></form>`;
+V.progresso=()=>{const t=sum(st.logs);if(!st.logs.length)return `<h1>Progresso</h1><div class="card"><p>Registre sua primeira sessão para ver o progresso.</p><button class="pri" data-a="gohoje">Ir para a sessão de hoje</button></div>`;
+ const monday=k=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7-7*k);return iso(d)};
+ const wk=[...Array(8).keys()].map(k=>{const a=monday(k),z=k?monday(k-1):"9999";return{ini:a,...sum(st.logs.filter(l=>l.date>=a&&l.date<z))}});const mx=Math.max(1,...wk.map(w=>w.q));
+ const mats=Object.keys(BASE).map(m=>{const ids=cads(m).map(c=>c[0]);return{m,...sum(st.logs.filter(l=>ids.includes(l.cad)))}}).filter(x=>x.q);
+ return `<h1>Progresso</h1><div class="card stats" style="margin-top:16px"><div><b>${t.q}</b>questões</div><div><b>${pct(t.a,t.q)}%</b>de acerto</div><div><b>${(t.min/60).toFixed(1).replace(".",",")}</b>horas</div><div><b>${wk[0].q}</b>questões nesta semana</div></div>
+ <div class="card"><h2>Acerto por matéria</h2>${mats.map(x=>`<div class="bar"><span>${h(x.m)}</span><i><u style="width:${pct(x.a,x.q)}%"></u></i><span class="n">${pct(x.a,x.q)}% de ${x.q}</span></div>`).join("")}</div>
+ <div class="card"><h2>Questões por semana</h2>${wk.map(w=>`<div class="bar"><span>${br(w.ini).slice(0,5)}</span><i><u style="width:${w.q/mx*100}%"></u></i><span class="n">${w.q}</span></div>`).join("")}</div>
+ <div class="card"><h2>Histórico</h2><div class="tb"><table><thead><tr><th>Data</th><th>Caderno</th><th class="n">Acertos</th><th class="n">Min</th><th></th></tr></thead><tbody>${st.logs.slice().reverse().slice(0,60).map(l=>{const c=cad(l.cad);return `<tr><td>${br(l.date)}</td><td>${h(c.id+" "+c.n)}</td><td class="n">${l.a} de ${l.q} (${pct(l.a,l.q)}%)</td><td class="n">${l.min}</td><td><button class="lnk" data-a="ldel" data-id="${h(l.id)}">Excluir</button></td></tr>`}).join("")}</tbody></table></div>${st.logs.length>60?'<p class="mut sm">Mostrando as 60 sessões mais recentes.</p>':""}</div>`};
+V.ajustes=()=>`<h1>Ajustes</h1><div class="two" style="margin-top:16px"><div class="card"><h2>Ciclo de estudo</h2><p class="mut sm">Quando terminar Banco de Dados e Engenharia de Software, troque por Arquitetura e Programação.</p>${st.cycle.map((m,i)=>`<div class="row" style="flex-wrap:nowrap;margin-bottom:6px"><span class="n" style="width:24px">${i+1}</span><select data-cyc="${i}" style="margin:0" aria-label="Sessão ${i+1}">${[...Object.keys(BASE).filter(x=>x!==SIM),REV].map(x=>`<option${x===m?" selected":""}>${h(x)}</option>`).join("")}</select><button class="lnk" data-a="cdel" data-i="${i}" aria-label="Remover sessão ${i+1}"${st.cycle.length<2?" disabled":""}>Remover</button></div>`).join("")}<button data-a="cadd">Adicionar sessão</button></div>
+ <div><div class="card"><h2>Backup</h2><p>Seus dados ficam só neste navegador e neste aparelho. Exporte uma vez por semana: limpar os dados do navegador apaga tudo. Para usar em outro aparelho, importe o backup lá.</p><div class="row"><button class="pri" data-a="exp">Exportar backup</button><button data-a="imp">Importar backup</button></div><input type="file" id="file" accept=".json,application/json" hidden></div>
+ <div class="card"><h2>Apagar tudo</h2><p>Remove sessões, erros e ajustes. Exporte um backup antes.</p><button data-a="wipe">Apagar meus dados</button></div></div></div>`;
+const TABS={hoje:"Hoje",erros:"Erros",cadernos:"Cadernos",progresso:"Progresso",ajustes:"Ajustes"};
+function draw(){$("#nav").innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-tab="${k}"${k===tab?' aria-current="page"':""}>${v}${k==="erros"&&due().length?" ("+due().length+")":""}</button>`).join("");
+ $("#app").innerHTML=(saveOK?"":'<div class="card"><strong>Este navegador não está salvando os dados.</strong> Abra a página fora do modo anônimo ou exporte um backup antes de fechar.</div>')+V[tab]();
+ if($("#ef"))$("#ef").value=errFilter;tick()}
+function go(k){tab=k;draw();scrollTo(0,0)}
+
+// mantém abas abertas em sincronia
+addEventListener("storage",ev=>{if(ev.key!==KEY||!ev.newValue)return;try{const o=JSON.parse(ev.newValue);if(valid(o)){st=o;draw()}}catch(e){}});
+let wipeArm=0;
+document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;if(b.dataset.tab)return go(b.dataset.tab);const id=b.dataset.id,e=st.errs.find(x=>x.id===id);
+ switch(b.dataset.a){
+ case"tgo":if(T.run){T.acc=elapsed();T.run=false}else{if(T.acc>=TOTAL)resetTimer();T.start=Date.now();T.run=true}tick();break;
+ case"treset":resetTimer();tick();break;
+ case"next":resetTimer();act("Próxima sessão.",advance);scrollTo(0,0);break;
+ case"goerr":errFilter="due";go("erros");break;
+ case"gohoje":go("hoje");break;
+ case"eok":act(e.stage?"Erro superado.":"Boa. Volta em 30 dias.",()=>{const x=st.errs.find(y=>y.id===id);x.stage++;x.due=plus(30)});break;
+ case"eno":act("Volta em 7 dias.",()=>{const x=st.errs.find(y=>y.id===id);x.stage=0;x.due=plus(7)});break;
+ case"edel":act("Erro excluído.",()=>{st.errs=st.errs.filter(x=>x.id!==id)});break;
+ case"ldel":act("Sessão excluída.",()=>{st.logs=st.logs.filter(x=>x.id!==id)});break;
+ case"cdel":act("Sessão removida do ciclo.",()=>{const i=+b.dataset.i;st.cycle.splice(i,1);if(i<st.pos)st.pos--;if(st.pos>=st.cycle.length)st.pos=0});break;
+ case"cadd":act("Sessão adicionada.",()=>st.cycle.push("Arquitetura"));break;
+ case"exp":{const u=URL.createObjectURL(new Blob([JSON.stringify(st,null,1)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download="backup-estudos-"+iso(new Date())+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);break}
+ case"imp":$("#file").click();break;
+ case"wipe":if(Date.now()-wipeArm<6000){wipeArm=0;act("Dados apagados.",()=>{st=blank()})}else{wipeArm=Date.now();b.textContent="Clique de novo para confirmar";setTimeout(()=>{if(b.isConnected)b.textContent="Apagar meus dados"},6000)}break;
+ }});
+document.addEventListener("submit",ev=>{ev.preventDefault();const f=ev.target,d=Object.fromEntries(new FormData(f));
+ if(f.id==="flog"){const q=+d.q,a=+d.a;if(a>q){$("#flogmsg").textContent="Os acertos não podem passar do número de questões.";return}
+  const min=+d.min||Math.round(elapsed()/60)||60;resetTimer();const c=cad(d.cad);act(`${c.n}: ${pct(a,q)}% de acerto. Próxima sessão.`,()=>{st.logs.push({id:uid(),date:iso(new Date()),cad:d.cad,q,a,min});advance()});scrollTo(0,0)}
+ if(f.id==="ferr"){if(!d.why.trim())return;act("Erro salvo. Volta em 7 dias.",()=>st.errs.push({id:uid(),cad:d.cad,ref:d.ref.trim(),why:d.why.trim(),stage:0,due:plus(7)}))}
+ if(f.id==="fcad"){const id=d.id.trim(),n=d.n.trim();if(!id||!n)return;if(all().some(c=>c.id===id)){$("#fcadmsg").textContent="Já existe um caderno com esse código.";return}act("Caderno adicionado.",()=>st.extra.push([d.m,id,n,d.t.trim()]))}});
+document.addEventListener("change",ev=>{const x=ev.target;
+ if(x.id==="ef"){errFilter=x.value;draw()}
+ if(x.dataset.done){const y=scrollY;act(x.checked?"Caderno concluído.":"Caderno reaberto.",()=>{if(x.checked)st.done[x.dataset.done]=true;else delete st.done[x.dataset.done]});scrollTo(0,y)}
+ if(x.dataset.cyc)act("Ciclo atualizado.",()=>{st.cycle[+x.dataset.cyc]=x.value});
+ if(x.id==="file"&&x.files[0])x.files[0].text().then(t=>{let o;try{o=JSON.parse(t)}catch(e){}if(!valid(o))return toast("Este arquivo não é um backup válido.");act("Backup importado.",()=>{st=o})})});
+draw();
+</script>
+</body>
+</html>
